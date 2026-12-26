@@ -5,7 +5,7 @@
 // work-around for https://github.com/browserify/resolve/issues/163
 
 var Promise = require('bluebird'),
-  promiseFs = require('nofs'),
+  fsPr = require('fs/promises'),
   resolveAsyncCb = require('resolve'),
   origResolvePr = Promise.promisify(resolveAsyncCb),
   testDir  = require('absdir')(module),
@@ -20,7 +20,7 @@ if (homeDir) {
 }
 
 function resolveAsyncPr(spec) {
-  return origResolvePr(spec, opt).then(promiseFs.realpath);
+  return origResolvePr(spec, opt).then(fsPr.realpath);
 }
 
 module.exports = resolveAsyncPr;

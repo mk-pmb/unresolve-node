@@ -5,7 +5,7 @@
 var Promise = require('bluebird'),
   pathLib = require('path'),
   findUp = require('find-up'),
-  promisedFs = require('nofs');
+  fsPr = require('fs/promises');
 
 
 function unresolve(path, opt) {
@@ -18,7 +18,7 @@ function unresolve(path, opt) {
     path = pathLib.dirname(srcFile) + '/' + path;
   }
   target = { norm: pathLib.normalize(path) };
-  return promisedFs.realpath(target.norm).then(function (abs) {
+  return fsPr.realpath(target.norm).then(function (abs) {
     target.abs = abs;
     return findUp('package.json', { cwd: target.abs });
   }).then(function (manifAbs, err) {
@@ -31,7 +31,7 @@ function unresolve(path, opt) {
     target.manifAbs = manifAbs;
     target.pkgDir = pathLib.dirname(manifAbs);
     target.pkgSub = pathLib.relative(target.pkgDir, target.abs);
-    return promisedFs.readFile(manifAbs, 'UTF-8');
+    return fsPr.readFile(manifAbs, 'UTF-8');
   }).then(function (manifData) {
     try {
       return JSON.parse(manifData);
