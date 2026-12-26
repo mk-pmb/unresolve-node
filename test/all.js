@@ -3,4 +3,3 @@
 'use strict';
 require('./usage.js');
 require('./legacy.js');
-require('./es6.node.js');
